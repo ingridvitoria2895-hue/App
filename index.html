@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="manifest" href="manifest.json">
+  <title>Meu Primeiro App</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #0d1117;
+      color: #e6edf3;
+      text-align: center;
+    }
+    button {
+      background: #1f6feb;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Meu App</h1>
+  <p>Cliques: <strong id="cont">0</strong></p>
+  <button onclick="somar()">Contar +1</button>
+  <script>
+    let total = Number(localStorage.getItem('total') || 0);
+    const el = document.getElementById('cont');
+    el.textContent = total;
+    function somar() {
+      total++;
+      el.textContent = total;
+      localStorage.setItem('total', total);
+    }
+  </script>
+</body>
+</html>
