@@ -2,43 +2,1486 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1f6feb">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#3d0b17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aphelia">
   <link rel="manifest" href="manifest.json">
-  <title>Meu Primeiro App</title>
+  <title>Aphelia Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-deep: #24060d;
+      --burgundy: #4d0e1c;
+      --burgundy-mid: #681729;
+      --burgundy-soft: #8d3948;
+      --cream: #f7ebe5;
+      --blush: #ecd8ce;
+      --card-light: #fff7f3;
+      --gold: #e6c4aa;
+      --gold-dim: rgba(230, 196, 170, 0.35);
+      --text-dark: #381119;
+      --text-muted: #7a5158;
+      --success-bg: #c9ebd0;
+      --success-text: #1f6033;
+      --danger-bg: #f6d5d8;
+      --danger-text: #8c2330;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: system-ui, sans-serif;
-      margin: 0;
-      padding: 24px;
-      background: #0d1117;
-      color: #e6edf3;
+      font-family: var(--font-sans);
+      background: #140307;
+      color: var(--cream);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 4%, rgba(168, 56, 78, 0.34), transparent 36%),
+        radial-gradient(circle at 12% 94%, rgba(168, 56, 78, 0.25), transparent 40%),
+        linear-gradient(175deg, #4b0d1b 0%, #2a070f 52%, #1d0409 100%);
+      overflow-x: hidden;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .floral-decor {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.2;
+      z-index: 0;
+    }
+    .floral-tr { top: -18px; right: max(calc(50% - 245px), -18px); width: 150px; }
+    .floral-bl { bottom: -16px; left: max(calc(50% - 245px), -20px); width: 145px; transform: rotate(180deg); }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      padding: 20px 18px calc(92px + env(safe-area-inset-bottom));
+      animation: fadeUp 0.22s ease;
+    }
+    .screen.no-nav { padding-bottom: 28px; }
+    .screen.sheet-layout { padding-left: 0; padding-right: 0; padding-bottom: 0; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo Aphelia */
+    .brand {
+      text-align: center;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .brand-star { display: inline-block; width: 22px; height: 22px; margin-bottom: -4px; }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 3.1rem;
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+    .brand.sm .brand-title { font-size: 2.3rem; }
+    .brand.sm .brand-sub { font-size: 0.62rem; }
+
+    /* Boas-vindas */
+    .welcome-wrap {
+      min-height: calc(100dvh - 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 4px;
       text-align: center;
     }
-    button {
-      background: #1f6feb;
-      color: white;
+    .tagline {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--cream);
+      opacity: 0.9;
+      margin: 10px auto 34px;
+      max-width: 240px;
+      line-height: 1.35;
+    }
+    .welcome-q h2 { font-size: 1.15rem; font-weight: 600; color: var(--cream); }
+    .welcome-q p { font-size: 0.85rem; color: var(--gold); opacity: 0.9; margin: 4px 0 22px; }
+
+    .role-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--gold-dim);
+      background: linear-gradient(135deg, rgba(124, 24, 46, 0.56), rgba(45, 7, 15, 0.82));
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .role-card:active { transform: scale(0.98); border-color: var(--gold); }
+    .role-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(230, 196, 170, 0.1);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+    .role-card strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+    .role-card span { display: block; font-size: 0.78rem; color: #ebd5ca; opacity: 0.85; line-height: 1.3; }
+    .role-arrow { margin-left: auto; color: var(--gold); font-size: 1.2rem; }
+
+    .welcome-foot {
+      margin-top: 28px;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      opacity: 0.72;
+    }
+
+    /* Cabeçalhos internos */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .top-bar h1 {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .top-sub { font-size: 0.8rem; color: var(--gold); margin-top: 2px; }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn.plain { border: none; background: transparent; color: var(--cream); font-size: 1.25rem; }
+
+    /* Abas pill */
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(230, 196, 170, 0.2);
+      margin-bottom: 16px;
+    }
+    .pill-tab {
+      flex: 1;
       border: none;
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: 16px;
-      margin-top: 12px;
+      background: transparent;
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .pill-tab.active { background: var(--cream); color: var(--burgundy); }
+    .pill-tab.dark-active.active { background: var(--burgundy); color: var(--cream); }
+
+    /* Folha clara (serviços, agenda, agendamento) */
+    .light-sheet {
+      flex: 1;
+      background: var(--cream);
+      color: var(--text-dark);
+      border-radius: 28px 28px 0 0;
+      padding: 20px 18px calc(94px + env(safe-area-inset-bottom));
+      min-height: 62dvh;
+    }
+
+    /* Cartões */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(247, 235, 229, 0.96), rgba(233, 210, 199, 0.92));
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .dark-card {
+      background: linear-gradient(145deg, rgba(96, 20, 36, 0.72), rgba(49, 9, 18, 0.86));
+      border: 1px solid var(--gold-dim);
+      color: var(--cream);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 4px; }
+    .dark-card .stat-label { color: var(--gold); opacity: 0.92; }
+    .stat-val { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-val.sm { font-size: 1.15rem; }
+    .badge-up {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--success-text);
+      background: rgba(31, 96, 51, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .badge-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      margin-top: 6px;
+    }
+    .badge-status.cancel { background: var(--danger-bg); color: var(--danger-text); }
+
+    /* Lista de serviços */
+    .service-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-light);
+      color: var(--text-dark);
+      border: 1.5px solid rgba(77, 14, 28, 0.08);
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .service-item.selected { border-color: var(--burgundy); background: #fff0ea; }
+    .service-item:active { transform: scale(0.99); }
+    .service-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      color: var(--gold);
+      background: radial-gradient(circle at 30% 25%, #8b283b, #3a0915);
+      box-shadow: inset 0 0 0 1px rgba(230, 196, 170, 0.35);
+      overflow: hidden;
+    }
+    .service-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .service-info { flex: 1; min-width: 0; }
+    .service-info strong { display: block; font-size: 0.96rem; color: var(--text-dark); }
+    .service-info span { display: block; font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .service-price { font-size: 0.84rem; font-weight: 700; color: var(--burgundy); margin-top: 4px; }
+    .item-arrow { color: var(--burgundy); font-size: 1.1rem; font-weight: 600; }
+
+    /* Botões */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(90deg, #5d1223, #3c0a15); color: var(--cream); }
+    .btn-outline-light { background: transparent; border: 1px solid var(--gold-dim); color: var(--cream); }
+    .btn-soft { background: var(--blush); color: var(--text-dark); }
+    .btn-sm { padding: 9px 12px; font-size: 0.8rem; border-radius: 12px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .btn-wa { background: #1e7e46; color: #fff; margin-top: 10px; }
+
+    /* Barra de progresso do agendamento */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 8px 0 18px;
+      position: relative;
+    }
+    .stepper::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: rgba(77, 14, 28, 0.2);
+      z-index: 0;
+    }
+    .step-dot { text-align: center; position: relative; z-index: 1; font-size: 0.7rem; color: var(--text-muted); }
+    .step-dot b {
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin: 0 auto 4px;
+      background: var(--blush);
+      border: 2px solid rgba(77, 14, 28, 0.28);
+      color: var(--text-dark);
+      font-size: 0.68rem;
+      line-height: 16px;
+    }
+    .step-dot.active b, .step-dot.done b { background: var(--burgundy); border-color: var(--burgundy); color: var(--cream); }
+    .step-dot.active { color: var(--burgundy); font-weight: 700; }
+
+    .chips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 18px; }
+    .time-chip {
+      padding: 11px 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(77, 14, 28, 0.16);
+      background: var(--card-light);
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
       cursor: pointer;
     }
+    .time-chip.selected { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+
+    label.field-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin: 12px 0 6px; }
+    input.field, select.field, textarea.field {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(77, 14, 28, 0.18);
+      background: #fff;
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    /* Seção título */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 10px;
+    }
+    .sec-head h3 { font-size: 0.95rem; font-weight: 600; }
+    .sec-link { background: none; border: none; color: var(--gold); font-size: 0.78rem; cursor: pointer; }
+
+    /* Itens de atendimento */
+    .appt-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(77, 14, 28, 0.1);
+      cursor: pointer;
+    }
+    .appt-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .appt-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #8b283b, #3a0915);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .appt-row strong { display: block; font-size: 0.86rem; color: var(--text-dark); }
+    .appt-row span { display: block; font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Agenda semanal */
+    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 14px; text-align: center; }
+    .day-pill {
+      padding: 8px 2px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .day-pill span { display: block; font-size: 0.68rem; color: var(--text-muted); }
+    .day-pill strong { display: block; font-size: 0.92rem; margin-top: 2px; }
+    .day-pill.active { background: var(--burgundy); color: var(--cream); }
+    .day-pill.active span { color: var(--gold); }
+
+    .timeline-item { display: grid; grid-template-columns: 50px 1fr; gap: 10px; margin-bottom: 10px; align-items: stretch; }
+    .t-hour { font-size: 0.76rem; color: var(--text-muted); padding-top: 8px; }
+    .t-slot {
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #e9c9c5;
+      color: var(--text-dark);
+      font-size: 0.82rem;
+    }
+    .t-slot.dark { background: var(--burgundy); color: var(--cream); }
+    .t-slot.break {
+      background: repeating-linear-gradient(-45deg, #f2e4df, #f2e4df 8px, #e8d2ca 8px, #e8d2ca 16px);
+      color: var(--text-muted);
+    }
+    .t-slot strong { display: block; font-size: 0.86rem; }
+
+    /* Barras serviços mais realizados */
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .bar-track { height: 7px; border-radius: 999px; background: rgba(77, 14, 28, 0.14); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--burgundy); }
+
+    /* Menu de perfil */
+    .menu-list {
+      background: rgba(66, 13, 25, 0.76);
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(230, 196, 170, 0.14);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item span:last-child { color: var(--gold); }
+
+    /* Barra de navegação inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: #23060c;
+      border-top: 1px solid rgba(230, 196, 170, 0.2);
+      display: flex;
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: rgba(247, 235, 229, 0.56);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .nav-btn.active { color: var(--gold); font-weight: 700; }
+
+    /* Modal e toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 2, 4, 0.72);
+      display: grid;
+      place-items: end center;
+      z-index: 40;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      color: var(--text-dark);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      max-height: 86dvh;
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--burgundy); }
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cream);
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      z-index: 50;
+      max-width: 90%;
+      text-align: center;
+    }
+    .empty-msg { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 0.86rem; }
   </style>
 </head>
 <body>
-  <h1>Meu App</h1>
-  <p>Cliques: <strong id="cont">0</strong></p>
-  <button onclick="somar()">Contar +1</button>
+  <div class="app-shell">
+    <!-- Ornamentos florais sutis (você pode trocar por imagens depois) -->
+    <svg class="floral-decor floral-tr" viewBox="0 0 160 160" fill="none">
+      <path d="M148 12C112 22 86 44 74 78C106 70 132 48 148 12Z" fill="#d97b8a"/>
+      <path d="M150 40C114 48 82 68 62 104C98 96 128 76 150 40Z" fill="#b4455a"/>
+      <path d="M118 8C86 24 64 52 58 88C84 68 106 40 118 8Z" fill="#f0c8b0"/>
+      <circle cx="52" cy="94" r="3" fill="#e6c4aa"/>
+    </svg>
+    <svg class="floral-decor floral-bl" viewBox="0 0 160 160" fill="none">
+      <path d="M148 12C112 22 86 44 74 78C106 70 132 48 148 12Z" fill="#d97b8a"/>
+      <path d="M150 40C114 48 82 68 62 104C98 96 128 76 150 40Z" fill="#b4455a"/>
+      <path d="M118 8C86 24 64 52 58 88C84 68 106 40 118 8Z" fill="#f0c8b0"/>
+    </svg>
+
+    <!-- 1. TELA DE BOAS-VINDAS -->
+    <section id="view-welcome" class="screen no-nav">
+      <div class="welcome-wrap">
+        <div class="brand">
+          <svg class="brand-star" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.2 9.4L23 12L14.2 14.6L12 23L9.8 14.6L1 12L9.8 9.4L12 1Z"/>
+          </svg>
+          <div class="brand-title">Aphelia</div>
+          <div class="brand-sub">Studio</div>
+        </div>
+        <p class="tagline">Beleza que floresce na sua essência.</p>
+
+        <div class="welcome-q">
+          <h2>Bem-vinda ao seu espaço.</h2>
+          <p>Como deseja acessar?</p>
+        </div>
+
+        <button class="role-card" onclick="enterRole('pro')">
+          <div class="role-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Sou profissional</strong>
+            <span>Gerencie seu negócio, agenda e clientes.</span>
+          </div>
+          <span class="role-arrow">›</span>
+        </button>
+
+        <button class="role-card" onclick="enterRole('client')">
+          <div class="role-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Sou cliente</strong>
+            <span>Conheça nossos serviços e agende seu atendimento.</span>
+          </div>
+          <span class="role-arrow">›</span>
+        </button>
+
+        <div class="welcome-foot">APHELIA ✦ STUDIO</div>
+      </div>
+    </section>
+
+    <!-- 2. CLIENTE: INÍCIO / SERVIÇOS -->
+    <section id="view-client-home" class="screen sheet-layout hidden">
+      <div style="padding: 18px 18px 14px;">
+        <div class="brand sm" style="margin-bottom: 6px;">
+          <div class="brand-title">Aphelia</div>
+          <div class="brand-sub">Studio</div>
+        </div>
+        <p style="text-align:center; font-size:0.82rem; color:var(--cream); opacity:0.9; margin-bottom:14px;">
+          Cuidados que valorizam o que há de mais seu: você.
+        </p>
+        <div class="pill-tabs" style="margin-bottom: 2px;">
+          <button id="tab-cli-serv" class="pill-tab active" onclick="toggleClientHomeTab('servicos')">Serviços</button>
+          <button id="tab-cli-about" class="pill-tab" onclick="toggleClientHomeTab('sobre')">Sobre nós</button>
+        </div>
+      </div>
+
+      <div class="light-sheet">
+        <div id="client-services-panel">
+          <div id="client-services-list"></div>
+          <button class="btn btn-primary" style="margin-top: 8px;" onclick="startBooking()">Agendar agora +</button>
+        </div>
+
+        <div id="client-about-panel" class="hidden">
+          <h3 style="font-family:var(--font-serif); font-size:1.7rem; color:var(--burgundy); margin-bottom:8px;">Sobre a Aphelia</h3>
+          <p style="font-size:0.88rem; line-height:1.55; color:var(--text-dark); margin-bottom:12px;">
+            O <strong>Aphelia Studio</strong> foi pensado para transformar seu momento de autocuidado em uma experiência acolhedora, delicada e feita sob medida para você.
+          </p>
+          <div class="glass-card" style="box-shadow:none; background:var(--card-light); border:1px solid rgba(77,14,28,0.1);">
+            <strong style="display:block; margin-bottom:4px;">Especialidades</strong>
+            <span style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+              Alongamento em fibra de vidro, esmaltação em gel, manicure, nail art e SPA dos pés com atendimento focado em durabilidade e saúde das unhas.
+            </span>
+          </div>
+          <button class="btn btn-primary" onclick="startBooking()">Agendar horário →</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="showView('view-welcome')">Voltar ao início</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLIENTE: AGENDAMENTO (4 ETAPAS) -->
+    <section id="view-client-book" class="screen sheet-layout hidden">
+      <div style="padding: 16px 18px 12px; display:flex; align-items:center; justify-content:space-between;">
+        <button class="icon-btn plain" onclick="bookingBack()">←</button>
+        <h1 style="font-family:var(--font-serif); font-size:1.7rem;">Agendamento</h1>
+        <span style="width:38px;"></span>
+      </div>
+      <div class="light-sheet">
+        <div class="stepper" id="book-stepper">
+          <div class="step-dot active" data-step="1"><b>1</b>Serviço</div>
+          <div class="step-dot" data-step="2"><b>2</b>Data</div>
+          <div class="step-dot" data-step="3"><b>3</b>Horário</div>
+          <div class="step-dot" data-step="4"><b>4</b>Confirmar</div>
+        </div>
+        <div id="booking-step-body"></div>
+      </div>
+    </section>
+
+    <!-- 4. CLIENTE: MEUS AGENDAMENTOS -->
+    <section id="view-client-appointments" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Meus Agendamentos</h1>
+          <div class="top-sub">Acompanhe seus próximos horários</div>
+        </div>
+      </div>
+      <div class="pill-tabs">
+        <button id="tab-appt-next" class="pill-tab active" onclick="toggleApptTab('next')">Próximos</button>
+        <button id="tab-appt-hist" class="pill-tab" onclick="toggleApptTab('hist')">Histórico</button>
+      </div>
+      <div id="client-appts-list"></div>
+      <div id="client-next-banner" class="glass-card" style="text-align:center; font-size:0.84rem; margin-top:14px;"></div>
+    </section>
+
+    <!-- 5. CLIENTE: PERFIL -->
+    <section id="view-client-profile" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <h1 id="profile-greeting">Olá! ♡</h1>
+          <div class="top-sub">Que bom ter você por aqui.</div>
+        </div>
+      </div>
+
+      <div class="dark-card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="stat-label">Seus pontos</div>
+          <div class="stat-val" id="profile-points">120 pts</div>
+          <div style="font-size:0.75rem; opacity:0.82; margin-top:2px;">Troque por benefícios em breve!</div>
+        </div>
+        <div style="font-size:2rem;">🎁</div>
+      </div>
+
+      <div class="dark-card">
+        <strong style="display:block; font-size:0.95rem; margin-bottom:4px;">Indique e ganhe ♡</strong>
+        <span style="font-size:0.8rem; color:#ebd5ca; opacity:0.9;">Indique 4 clientes e ganhe um procedimento especial!</span>
+      </div>
+
+      <div class="menu-list">
+        <button class="menu-item" onclick="toggleApptTab('hist'); showView('view-client-appointments')"><span>Meu histórico</span><span>›</span></button>
+        <button class="menu-item" onclick="openProfileEdit()"><span>Minhas preferências</span><span>›</span></button>
+        <button class="menu-item" onclick="openInfoModal('Orientações e cuidados', 'Evite usar as unhas como ferramentas, hidrate as cutículas diariamente e realize a manutenção entre 15 e 21 dias para manter o alongamento impecável.')"><span>Orientações e cuidados</span><span>›</span></button>
+        <button class="menu-item" onclick="toggleClientHomeTab('sobre'); showView('view-client-home')"><span>Sobre a Aphelia</span><span>›</span></button>
+        <button class="menu-item" onclick="contactAphelia()"><span>Fale conosco</span><span>›</span></button>
+        <button class="menu-item" onclick="showView('view-welcome')"><span>Trocar acesso (Profissional / Cliente)</span><span>›</span></button>
+      </div>
+    </section>
+
+    <!-- 6. PROFISSIONAL: INÍCIO -->
+    <section id="view-pro-home" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Olá, Ingrid!</h1>
+          <div class="top-sub">Que bom ter você de volta ♡</div>
+        </div>
+        <button class="icon-btn" onclick="showToast('Você não tem novas notificações')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="glass-card">
+        <div class="stat-label">Seu faturamento do mês</div>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <span class="stat-val" id="pro-rev-val">R$ 0,00</span>
+            <span class="badge-up">↑ 12%</span>
+          </div>
+          <svg width="70" height="36" viewBox="0 0 70 36">
+            <rect x="4" y="20" width="8" height="14" rx="2" fill="#c99ca0"/>
+            <rect x="18" y="15" width="8" height="19" rx="2" fill="#b4757d"/>
+            <rect x="32" y="18" width="8" height="16" rx="2" fill="#9c4f5c"/>
+            <rect x="46" y="10" width="8" height="24" rx="2" fill="#772636"/>
+            <rect x="60" y="4" width="8" height="30" rx="2" fill="#4d0e1c"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="dark-card" style="margin-bottom:0;">
+          <div class="stat-label">Lucro líquido</div>
+          <div class="stat-val sm" id="pro-profit-val">R$ 0,00</div>
+        </div>
+        <div class="dark-card" style="margin-bottom:0;">
+          <div class="stat-label">Agendamentos</div>
+          <div class="stat-val sm" id="pro-count-val">0</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Próximos atendimentos</h3>
+        <button class="sec-link" onclick="showView('view-pro-agenda')">Ver todos ›</button>
+      </div>
+      <div class="glass-card" id="pro-next-list"></div>
+      <button class="btn btn-primary" onclick="showView('view-pro-agenda')">Ver minha agenda →</button>
+    </section>
+
+    <!-- 7. PROFISSIONAL: AGENDA -->
+    <section id="view-pro-agenda" class="screen sheet-layout hidden">
+      <div style="padding: 18px 18px 12px;">
+        <h1 style="font-family:var(--font-serif); font-size:1.9rem; margin-bottom:12px;">Agenda</h1>
+        <div class="pill-tabs" style="margin-bottom:2px;">
+          <button class="pill-tab active" onclick="switchAgendaView(this, 'Dia')">Dia</button>
+          <button class="pill-tab" onclick="switchAgendaView(this, 'Semana')">Semana</button>
+          <button class="pill-tab" onclick="switchAgendaView(this, 'Mês')">Mês</button>
+        </div>
+      </div>
+      <div class="light-sheet">
+        <div class="week-strip" id="agenda-week-strip"></div>
+        <div id="agenda-timeline"></div>
+        <button class="btn btn-primary" style="margin-top: 12px;" onclick="openNewApptModal()">Novo agendamento +</button>
+      </div>
+    </section>
+
+    <!-- 8. PROFISSIONAL: CLIENTES -->
+    <section id="view-pro-clients" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Clientes</h1>
+          <div class="top-sub">Lista gerada a partir da agenda</div>
+        </div>
+      </div>
+      <div class="glass-card" id="pro-clients-list"></div>
+    </section>
+
+    <!-- 9. PROFISSIONAL: FINANCEIRO -->
+    <section id="view-pro-finance" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Financeiro</h1>
+          <div class="top-sub">Controle mensal do estúdio</div>
+        </div>
+      </div>
+
+      <div class="pill-tabs">
+        <button class="pill-tab active" onclick="showToast('Mostrando dados deste mês')">Este mês</button>
+        <button class="pill-tab" onclick="showToast('Conecte um banco de dados para histórico trimestral')">3 meses</button>
+        <button class="pill-tab" onclick="showToast('Conecte um banco de dados para histórico anual')">Ano</button>
+      </div>
+
+      <div class="glass-card">
+        <div class="stat-label">Faturamento total</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <span class="stat-val" id="fin-rev-val">R$ 0,00</span>
+          <span class="badge-up">↑ 12%</span>
+        </div>
+        <svg viewBox="0 0 300 72" width="100%" height="72">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#681729" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#681729" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 56 L62 46 L114 48 L166 34 L218 28 L276 14 L276 68 L10 68 Z" fill="url(#areaGrad)"/>
+          <polyline points="10,56 62,46 114,48 166,34 218,28 276,14" fill="none" stroke="#4d0e1c" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="10" cy="56" r="3.5" fill="#4d0e1c"/>
+          <circle cx="62" cy="46" r="3.5" fill="#4d0e1c"/>
+          <circle cx="114" cy="48" r="3.5" fill="#4d0e1c"/>
+          <circle cx="166" cy="34" r="3.5" fill="#4d0e1c"/>
+          <circle cx="218" cy="28" r="3.5" fill="#4d0e1c"/>
+          <circle cx="276" cy="14" r="4.5" fill="#4d0e1c"/>
+        </svg>
+        <div class="grid-2" style="margin:10px 0 0;">
+          <div style="background:rgba(77,14,28,0.06); padding:10px; border-radius:12px;">
+            <div class="stat-label">Despesas</div>
+            <strong id="fin-exp-val" style="font-size:1rem;">R$ 0,00</strong>
+          </div>
+          <div style="background:rgba(31,96,51,0.1); padding:10px; border-radius:12px;">
+            <div class="stat-label">Lucro líquido</div>
+            <strong id="fin-prof-val" style="font-size:1rem; color:var(--success-text);">R$ 0,00</strong>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-soft btn-sm" onclick="openTxModal('out')">− Lançar despesa</button>
+          <button class="btn btn-primary btn-sm" onclick="openTxModal('in')">+ Lançar receita</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <strong style="display:block; font-size:0.9rem; margin-bottom:12px;">Serviços mais realizados</strong>
+        <div id="fin-top-services"></div>
+      </div>
+    </section>
+
+    <!-- 10. PROFISSIONAL: MAIS -->
+    <section id="view-pro-more" class="screen hidden">
+      <div class="top-bar"><h1>Mais opções</h1></div>
+      <div class="menu-list">
+        <button class="menu-item" onclick="enterRole('client')"><span>Visualizar como cliente</span><span>›</span></button>
+        <button class="menu-item" onclick="showView('view-welcome')"><span>Voltar à tela inicial</span><span>›</span></button>
+        <button class="menu-item" onclick="openInfoModal('Como conectar seu WhatsApp', 'Abra o index.html no GitHub, procure por WHATSAPP_NUMBER perto do início do bloco script e coloque seu número com DDI 55 e DDD (exemplo: 5521999999999).')"><span>Configurar WhatsApp</span><span>›</span></button>
+        <button class="menu-item" onclick="resetDemoData()"><span>Restaurar dados de exemplo</span><span>›</span></button>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO INFERIOR: CLIENTE -->
+    <nav id="nav-client" class="bottom-nav hidden">
+      <button class="nav-btn active" data-view="view-client-home" onclick="showView('view-client-home')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="nav-btn" data-view="view-client-book" onclick="startBooking()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Agendar</span>
+      </button>
+      <button class="nav-btn" data-view="view-client-appointments" onclick="showView('view-client-appointments')">
+        <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>Histórico</span>
+      </button>
+      <button class="nav-btn" data-view="view-client-profile" onclick="showView('view-client-profile')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+
+    <!-- NAVEGAÇÃO INFERIOR: PROFISSIONAL -->
+    <nav id="nav-pro" class="bottom-nav hidden">
+      <button class="nav-btn active" data-view="view-pro-home" onclick="showView('view-pro-home')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="nav-btn" data-view="view-pro-agenda" onclick="showView('view-pro-agenda')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Agenda</span>
+      </button>
+      <button class="nav-btn" data-view="view-pro-clients" onclick="showView('view-pro-clients')">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4.5 1.8 4.5 4.5"/></svg>
+        <span>Clientes</span>
+      </button>
+      <button class="nav-btn" data-view="view-pro-finance" onclick="showView('view-pro-finance')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.6-2.5 2-2.5 1-2.5 2 1.1 1.8 2.5 1.8 2.5-.8 2.5-1.8"/></svg>
+        <span>Financeiro</span>
+      </button>
+      <button class="nav-btn" data-view="view-pro-more" onclick="showView('view-pro-more')">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button class="icon-btn plain" style="color:var(--burgundy);" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
   <script>
-    let total = Number(localStorage.getItem('total') || 0);
-    const el = document.getElementById('cont');
-    el.textContent = total;
-    function somar() {
-      total++;
-      el.textContent = total;
-      localStorage.setItem('total', total);
+    // Coloque seu WhatsApp só com números (DDI + DDD + número). Ex: '5521999999999'
+    const WHATSAPP_NUMBER = '';
+
+    const STORAGE_KEY = 'aphelia_studio_v1';
+    const TIME_SLOTS = ['09:00', '10:30', '14:00', '15:30', '17:00'];
+    const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+    const SERVICES = [
+      { id: 'manicure', name: 'Manicure', desc: 'Cutilagem e esmaltação', price: 60, priceLabel: 'R$ 60,00', icon: '✦' },
+      { id: 'esmalte-gel', name: 'Esmaltação em gel', desc: 'Brilho e durabilidade', price: 90, priceLabel: 'R$ 90,00', icon: '◈' },
+      { id: 'alongamento', name: 'Alongamento', desc: 'Beleza e resistência', price: 140, priceLabel: 'R$ 140,00', icon: '❖' },
+      { id: 'nail-art', name: 'Nail Art', desc: 'Arte em cada detalhe', price: 20, priceLabel: 'R$ 20,00 +', icon: '✧' },
+      { id: 'spa-pes', name: 'SPA dos pés', desc: 'Relaxamento e cuidado', price: 70, priceLabel: 'R$ 70,00', icon: '❀' }
+    ];
+
+    function isoOffset(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function fmtDateShort(iso) {
+      const [, m, d] = iso.split('-');
+      return `${Number(d)} de ${MONTHS[Number(m) - 1]}`;
+    }
+
+    function fmtDateSlash(iso) {
+      const [, m, d] = iso.split('-');
+      return `${d}/${m}`;
+    }
+
+    function fmtBRL(n) {
+      return Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function defaultState() {
+      return {
+        clientName: '',
+        points: 120,
+        appointments: [
+          { id: 1, owner: 'pro', client: 'Juliana', service: 'Manutenção em gel', date: isoOffset(0), time: '14:30', price: 90, status: 'Confirmado' },
+          { id: 2, owner: 'pro', client: 'Beatriz', service: 'Alongamento', date: isoOffset(0), time: '17:00', price: 140, status: 'Confirmado' },
+          { id: 3, owner: 'pro', client: 'Camila', service: 'Nail Art', date: isoOffset(1), time: '09:30', price: 20, status: 'Confirmado' },
+          { id: 4, owner: 'client', client: 'Você', service: 'Manutenção em gel', date: isoOffset(2), time: '14:30', price: 90, status: 'Confirmado' }
+        ],
+        transactions: [
+          { id: 1, type: 'in', title: 'Alongamento (10 atend.)', amount: 1400.00 },
+          { id: 2, type: 'in', title: 'Manutenção em gel (9 atend.)', amount: 810.00 },
+          { id: 3, type: 'in', title: 'Esmaltação em gel (6 atend.)', amount: 540.00 },
+          { id: 4, type: 'in', title: 'SPA dos pés (4 atend.)', amount: 280.00 },
+          { id: 5, type: 'in', title: 'Manicure (3 atend.)', amount: 180.00 },
+          { id: 6, type: 'in', title: 'Nail Art (2 atend.)', amount: 40.00 },
+          { id: 7, type: 'out', title: 'Materiais e géis', amount: 520.00 },
+          { id: 8, type: 'out', title: 'Higienização e descartáveis', amount: 180.00 },
+          { id: 9, type: 'out', title: 'Custos do estúdio', amount: 142.30 }
+        ],
+        serviceCounts: { 'Alongamento': 10, 'Manutenção em gel': 9, 'Esmaltação em gel': 6, 'SPA dos pés': 4, 'Manicure': 3 }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentRole = null;
+    let apptTab = 'next';
+    let selectedAgendaDate = isoOffset(0);
+    let booking = { step: 1, serviceId: 'alongamento', date: isoOffset(1), time: '14:00', name: '' };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function showView(viewId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const isClient = viewId.startsWith('view-client-');
+      const isPro = viewId.startsWith('view-pro-');
+      document.getElementById('nav-client').classList.toggle('hidden', !isClient);
+      document.getElementById('nav-pro').classList.toggle('hidden', !isPro);
+
+      if (isClient) {
+        currentRole = 'client';
+        document.querySelectorAll('#nav-client .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+      } else if (isPro) {
+        currentRole = 'pro';
+        document.querySelectorAll('#nav-pro .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+      }
+
+      if (viewId === 'view-client-home') renderClientServices();
+      if (viewId === 'view-client-appointments') renderClientAppointments();
+      if (viewId === 'view-client-profile') renderClientProfile();
+      if (viewId === 'view-pro-home') renderProHome();
+      if (viewId === 'view-pro-agenda') renderProAgenda();
+      if (viewId === 'view-pro-clients') renderProClients();
+      if (viewId === 'view-pro-finance') renderProFinance();
+      window.scrollTo(0, 0);
+    }
+
+    function enterRole(role) {
+      currentRole = role;
+      showView(role === 'pro' ? 'view-pro-home' : 'view-client-home');
+    }
+
+    /* ---- ÁREA DA CLIENTE ---- */
+    function toggleClientHomeTab(tab) {
+      document.getElementById('tab-cli-serv').classList.toggle('active', tab === 'servicos');
+      document.getElementById('tab-cli-about').classList.toggle('active', tab === 'sobre');
+      document.getElementById('client-services-panel').classList.toggle('hidden', tab !== 'servicos');
+      document.getElementById('client-about-panel').classList.toggle('hidden', tab !== 'sobre');
+    }
+
+    function renderClientServices() {
+      const box = document.getElementById('client-services-list');
+      box.innerHTML = SERVICES.map(s => `
+        <button class="service-item" onclick="startBooking('${s.id}')">
+          <div class="service-thumb">${s.icon}</div>
+          <div class="service-info">
+            <strong>${esc(s.name)}</strong>
+            <span>${esc(s.desc)}</span>
+            <div class="service-price">${esc(s.priceLabel)} →</div>
+          </div>
+          <span class="item-arrow">›</span>
+        </button>
+      `).join('');
+    }
+
+    function startBooking(serviceId) {
+      booking = {
+        step: 1,
+        serviceId: serviceId || booking.serviceId || 'alongamento',
+        date: isoOffset(1),
+        time: '14:00',
+        name: state.clientName || ''
+      };
+      showView('view-client-book');
+      renderBookingStep();
+    }
+
+    function bookingBack() {
+      if (booking.step > 1) {
+        booking.step -= 1;
+        renderBookingStep();
+      } else {
+        showView('view-client-home');
+      }
+    }
+
+    function renderBookingStep() {
+      document.querySelectorAll('#book-stepper .step-dot').forEach(el => {
+        const n = Number(el.dataset.step);
+        el.classList.toggle('active', n === booking.step);
+        el.classList.toggle('done', n < booking.step);
+      });
+      const body = document.getElementById('booking-step-body');
+      const svc = SERVICES.find(s => s.id === booking.serviceId) || SERVICES[0];
+
+      if (booking.step === 1) {
+        body.innerHTML = `
+          <h3 style="font-size:1rem; margin-bottom:10px;">Escolha o serviço</h3>
+          ${SERVICES.map(s => `
+            <button class="service-item ${s.id === booking.serviceId ? 'selected' : ''}" onclick="booking.serviceId='${s.id}'; renderBookingStep();">
+              <div class="service-thumb">${s.icon}</div>
+              <div class="service-info">
+                <strong>${esc(s.name)}</strong>
+                <span>${esc(s.desc)} • ${esc(s.priceLabel)}</span>
+              </div>
+              <span class="item-arrow">${s.id === booking.serviceId ? '✓' : '›'}</span>
+            </button>
+          `).join('')}
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="booking.step=2; renderBookingStep();">Continuar →</button>
+        `;
+      } else if (booking.step === 2) {
+        body.innerHTML = `
+          <h3 style="font-size:1rem; margin-bottom:6px;">Escolha a data</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Serviço selecionado: <strong>${esc(svc.name)}</strong></p>
+          <div class="chips-grid">
+            ${[1,2,3,4,5,6].map(off => {
+              const iso = isoOffset(off);
+              return `<button class="time-chip ${booking.date === iso ? 'selected' : ''}" onclick="booking.date='${iso}'; renderBookingStep();">${fmtDateShort(iso)}</button>`;
+            }).join('')}
+          </div>
+          <label class="field-label" for="book-date-input">Ou escolha outra data</label>
+          <input id="book-date-input" class="field" type="date" min="${isoOffset(0)}" value="${booking.date}" onchange="booking.date=this.value">
+          <div class="btn-row">
+            <button class="btn btn-soft" onclick="bookingBack()">Voltar</button>
+            <button class="btn btn-primary" onclick="booking.step=3; renderBookingStep();">Continuar →</button>
+          </div>
+        `;
+      } else if (booking.step === 3) {
+        body.innerHTML = `
+          <h3 style="font-size:1rem; margin-bottom:6px;">Escolha o horário</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">${esc(svc.name)} • ${fmtDateShort(booking.date)}</p>
+          <div class="chips-grid">
+            ${TIME_SLOTS.map(t => `
+              <button class="time-chip ${booking.time === t ? 'selected' : ''}" onclick="booking.time='${t}'; renderBookingStep();">${t}</button>
+            `).join('')}
+          </div>
+          <label class="field-label" for="book-name-input">Seu nome</label>
+          <input id="book-name-input" class="field" type="text" placeholder="Ex: Maria Clara" value="${esc(booking.name)}" oninput="booking.name=this.value">
+          <div class="btn-row" style="margin-top:18px;">
+            <button class="btn btn-soft" onclick="bookingBack()">Voltar</button>
+            <button class="btn btn-primary" onclick="booking.step=4; renderBookingStep();">Continuar →</button>
+          </div>
+        `;
+      } else {
+        const displayName = (booking.name || state.clientName || 'Cliente').trim();
+        body.innerHTML = `
+          <h3 style="font-size:1rem; margin-bottom:10px;">Confirme seu agendamento</h3>
+          <div class="glass-card" style="box-shadow:none; background:var(--card-light); border:1px solid rgba(77,14,28,0.12);">
+            <p style="font-size:0.86rem; margin-bottom:6px;"><strong>Cliente:</strong> ${esc(displayName)}</p>
+            <p style="font-size:0.86rem; margin-bottom:6px;"><strong>Serviço:</strong> ${esc(svc.name)} (${esc(svc.priceLabel)})</p>
+            <p style="font-size:0.86rem; margin-bottom:6px;"><strong>Data:</strong> ${fmtDateShort(booking.date)}</p>
+            <p style="font-size:0.86rem;"><strong>Horário:</strong> ${esc(booking.time)}</p>
+          </div>
+          <button class="btn btn-primary" onclick="confirmBooking()">Confirmar agendamento ✓</button>
+          ${WHATSAPP_NUMBER ? `<button class="btn btn-wa" onclick="confirmBooking(true)">Confirmar e enviar no WhatsApp</button>` : ''}
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="bookingBack()">Voltar e ajustar</button>
+        `;
+      }
+    }
+
+    function confirmBooking(sendWA) {
+      const svc = SERVICES.find(s => s.id === booking.serviceId) || SERVICES[0];
+      const name = (booking.name || state.clientName || 'Você').trim();
+      if (booking.name && booking.name.trim()) state.clientName = booking.name.trim();
+
+      state.appointments.unshift({
+        id: Date.now(),
+        owner: 'client',
+        client: name,
+        service: svc.name,
+        date: booking.date,
+        time: booking.time,
+        price: svc.price,
+        status: 'Confirmado'
+      });
+      state.points += 10;
+      saveState();
+
+      if (sendWA && WHATSAPP_NUMBER) {
+        const msg = encodeURIComponent(`Olá! Quero confirmar meu agendamento no Aphelia Studio:\nServiço: ${svc.name}\nData: ${fmtDateShort(booking.date)}\nHorário: ${booking.time}\nNome: ${name}`);
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+      }
+      showToast('Agendamento confirmado! +10 pts');
+      apptTab = 'next';
+      showView('view-client-appointments');
+    }
+
+    function toggleApptTab(tab) {
+      apptTab = tab;
+      document.getElementById('tab-appt-next').classList.toggle('active', tab === 'next');
+      document.getElementById('tab-appt-hist').classList.toggle('active', tab === 'hist');
+      renderClientAppointments();
+    }
+
+    function renderClientAppointments() {
+      const list = state.appointments.filter(a => a.owner === 'client');
+      const filtered = apptTab === 'next'
+        ? list.filter(a => a.status === 'Confirmado')
+        : list.filter(a => a.status !== 'Confirmado');
+
+      const box = document.getElementById('client-appts-list');
+      if (!filtered.length) {
+        box.innerHTML = `<div class="glass-card empty-msg">${apptTab === 'next' ? 'Nenhum agendamento futuro ainda.' : 'Seu histórico está vazio.'}</div>`;
+      } else {
+        box.innerHTML = filtered.map(a => `
+          <div class="glass-card">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div class="service-thumb" style="width:62px; height:62px;">✦</div>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">${fmtDateShort(a.date)} • ${esc(a.time)}</div>
+                <div style="font-size:0.95rem; font-weight:700; margin-top:2px;">${esc(a.service)}</div>
+                <span class="badge-status ${a.status === 'Cancelado' ? 'cancel' : ''}">${esc(a.status)}</span>
+                <div style="font-size:0.74rem; color:var(--text-muted); margin-top:3px;">Aphelia Studio</div>
+              </div>
+            </div>
+            ${a.status === 'Confirmado' ? `
+              <div class="btn-row">
+                <button class="btn btn-soft btn-sm" onclick="cancelAppt(${a.id})">Cancelar</button>
+                <button class="btn btn-primary btn-sm" onclick="rescheduleAppt(${a.id})">Remarcar</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+      const nextOne = list.find(a => a.status === 'Confirmado');
+      const banner = document.getElementById('client-next-banner');
+      banner.classList.toggle('hidden', !nextOne);
+      if (nextOne) {
+        banner.innerHTML = `✨ Seu próximo atendimento é em <strong>${fmtDateSlash(nextOne.date)} às ${esc(nextOne.time)}</strong> ♡`;
+      }
+    }
+
+    function cancelAppt(id) {
+      const a = state.appointments.find(x => x.id === id);
+      if (!a) return;
+      a.status = 'Cancelado';
+      saveState();
+      showToast('Agendamento cancelado');
+      renderClientAppointments();
+    }
+
+    function rescheduleAppt(id) {
+      const a = state.appointments.find(x => x.id === id);
+      if (!a) return;
+      const svc = SERVICES.find(s => s.name === a.service);
+      a.status = 'Cancelado';
+      saveState();
+      startBooking(svc ? svc.id : 'alongamento');
+    }
+
+    function renderClientProfile() {
+      document.getElementById('profile-greeting').textContent = state.clientName ? `Olá, ${state.clientName}! ♡` : 'Olá! ♡';
+      document.getElementById('profile-points').textContent = `${state.points} pts`;
+    }
+
+    function openProfileEdit() {
+      openModal('Minhas preferências', `
+        <label class="field-label" for="pref-name">Como prefere ser chamada?</label>
+        <input id="pref-name" class="field" type="text" placeholder="Seu nome" value="${esc(state.clientName)}">
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="saveProfileName()">Salvar</button>
+      `);
+    }
+
+    function saveProfileName() {
+      state.clientName = document.getElementById('pref-name').value.trim();
+      saveState();
+      closeModal();
+      renderClientProfile();
+      showToast('Preferências salvas');
+    }
+
+    function contactAphelia() {
+      if (WHATSAPP_NUMBER) {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Gostaria de falar com o Aphelia Studio.')}`, '_blank');
+      } else {
+        openInfoModal('Fale conosco', 'O número de WhatsApp do estúdio ainda não foi configurado no arquivo index.html. Assim que for adicionado, este botão abrirá a conversa direto!');
+      }
+    }
+
+    /* ---- ÁREA PROFISSIONAL ---- */
+    function calcFinances() {
+      const rev = state.transactions.filter(t => t.type === 'in').reduce((s, t) => s + Number(t.amount), 0);
+      const exp = state.transactions.filter(t => t.type === 'out').reduce((s, t) => s + Number(t.amount), 0);
+      return { rev, exp, profit: rev - exp };
+    }
+
+    function renderProHome() {
+      const { rev, profit } = calcFinances();
+      document.getElementById('pro-rev-val').textContent = fmtBRL(rev);
+      document.getElementById('pro-profit-val').textContent = fmtBRL(profit);
+      const activeAppts = state.appointments.filter(a => a.status === 'Confirmado');
+      document.getElementById('pro-count-val').textContent = activeAppts.length;
+
+      const listBox = document.getElementById('pro-next-list');
+      listBox.innerHTML = activeAppts.slice(0, 4).map(a => `
+        <div class="appt-row" onclick="selectedAgendaDate='${a.date}'; showView('view-pro-agenda');">
+          <div class="appt-avatar">${esc((a.client || 'C')[0].toUpperCase())}</div>
+          <div>
+            <strong>${a.date === isoOffset(0) ? 'Hoje' : fmtDateShort(a.date)} • ${esc(a.time)}</strong>
+            <span>${esc(a.service)} • Cliente: ${esc(a.client)}</span>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-msg">Nenhum atendimento confirmado.</div>';
+    }
+
+    function renderProAgenda() {
+      const strip = document.getElementById('agenda-week-strip');
+      strip.innerHTML = [-1, 0, 1, 2, 3, 4, 5].map(off => {
+        const iso = isoOffset(off);
+        const dt = new Date();
+        dt.setDate(dt.getDate() + off);
+        return `
+          <button class="day-pill ${iso === selectedAgendaDate ? 'active' : ''}" onclick="selectedAgendaDate='${iso}'; renderProAgenda();">
+            <span>${WEEKDAYS[dt.getDay()]}</span>
+            <strong>${dt.getDate()}</strong>
+          </button>
+        `;
+      }).join('');
+
+      const dayAppts = state.appointments
+        .filter(a => a.date === selectedAgendaDate && a.status === 'Confirmado')
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      const timeline = document.getElementById('agenda-timeline');
+      const items = dayAppts.map((a, idx) => `
+        <div class="timeline-item">
+          <div class="t-hour">${esc(a.time)}</div>
+          <div class="t-slot ${idx % 2 === 1 ? 'dark' : ''}">
+            <strong>Cliente: ${esc(a.client)}</strong>
+            <span>${esc(a.service)} • ${fmtBRL(a.price)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      timeline.innerHTML = `
+        <div class="timeline-item">
+          <div class="t-hour">12:00</div>
+          <div class="t-slot break">Intervalo / Higienização</div>
+        </div>
+        ${items || '<div class="empty-msg">Sem atendimentos neste dia.</div>'}
+      `;
+    }
+
+    function switchAgendaView(btn, mode) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (mode !== 'Dia') showToast(`Visualização "${mode}" em desenvolvimento`);
+    }
+
+    function openNewApptModal() {
+      openModal('Novo agendamento', `
+        <label class="field-label">Nome da cliente</label>
+        <input id="na-client" class="field" placeholder="Ex: Juliana">
+        <label class="field-label">Serviço</label>
+        <select id="na-service" class="field">
+          ${SERVICES.map(s => `<option value="${s.id}">${esc(s.name)} (${esc(s.priceLabel)})</option>`).join('')}
+        </select>
+        <label class="field-label">Data</label>
+        <input id="na-date" class="field" type="date" value="${selectedAgendaDate}">
+        <label class="field-label">Horário</label>
+        <input id="na-time" class="field" type="time" value="15:00">
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="saveProAppt()">Salvar na agenda</button>
+      `);
+    }
+
+    function saveProAppt() {
+      const client = document.getElementById('na-client').value.trim() || 'Cliente';
+      const svc = SERVICES.find(s => s.id === document.getElementById('na-service').value) || SERVICES[0];
+      const date = document.getElementById('na-date').value || selectedAgendaDate;
+      const time = document.getElementById('na-time').value || '15:00';
+      state.appointments.push({ id: Date.now(), owner: 'pro', client, service: svc.name, date, time, price: svc.price, status: 'Confirmado' });
+      saveState();
+      selectedAgendaDate = date;
+      closeModal();
+      renderProAgenda();
+      showToast('Agendamento adicionado');
+    }
+
+    function renderProClients() {
+      const map = {};
+      state.appointments.forEach(a => {
+        if (!map[a.client]) map[a.client] = { count: 0, last: a.service };
+        map[a.client].count += 1;
+        map[a.client].last = a.service;
+      });
+      const names = Object.keys(map);
+      document.getElementById('pro-clients-list').innerHTML = names.map(name => `
+        <div class="appt-row">
+          <div class="appt-avatar">${esc(name[0].toUpperCase())}</div>
+          <div>
+            <strong>${esc(name)}</strong>
+            <span>${map[name].count} agendamento(s) • Último: ${esc(map[name].last)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProFinance() {
+      const { rev, exp, profit } = calcFinances();
+      document.getElementById('fin-rev-val').textContent = fmtBRL(rev);
+      document.getElementById('fin-exp-val').textContent = fmtBRL(exp);
+      document.getElementById('fin-prof-val').textContent = fmtBRL(profit);
+
+      const entries = Object.entries(state.serviceCounts);
+      const total = entries.reduce((s, [, c]) => s + c, 0) || 1;
+      document.getElementById('fin-top-services').innerHTML = entries
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([name, count]) => {
+          const pct = Math.round((count / total) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-meta"><span>${esc(name)}</span><span>${pct}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    function openTxModal(type) {
+      openModal(type === 'in' ? 'Nova receita' : 'Nova despesa', `
+        <label class="field-label">Descrição</label>
+        <input id="tx-title" class="field" placeholder="${type === 'in' ? 'Ex: Alongamento - Ana' : 'Ex: Gel construtor'}">
+        <label class="field-label">Valor (R$)</label>
+        <input id="tx-val" class="field" type="number" step="0.01" placeholder="0,00">
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="saveTx('${type}')">Registrar</button>
+      `);
+    }
+
+    function saveTx(type) {
+      const title = document.getElementById('tx-title').value.trim() || (type === 'in' ? 'Receita' : 'Despesa');
+      const amount = Number(document.getElementById('tx-val').value);
+      if (!amount || amount <= 0) return showToast('Informe um valor válido');
+      state.transactions.push({ id: Date.now(), type, title, amount });
+      saveState();
+      closeModal();
+      renderProFinance();
+      showToast(type === 'in' ? 'Receita lançada!' : 'Despesa lançada!');
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+    function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+    function openInfoModal(title, text) { openModal(title, `<p style="font-size:0.88rem; line-height:1.55;">${esc(text)}</p>`); }
+    function resetDemoData() {
+      state = defaultState();
+      saveState();
+      showToast('Dados de exemplo restaurados');
+      showView('view-pro-home');
     }
   </script>
 </body>
